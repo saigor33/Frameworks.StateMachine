@@ -55,7 +55,7 @@ namespace Frameworks.StateMachine
                     Data =
                     {
                         { "CurrentState", _currentInternalState },
-                        { "Transition", transition?.GetType().FullName }
+                        { "Transition", transition.GetType().FullName }
                     }
                 };
             }
