@@ -9,6 +9,7 @@ namespace Frameworks.StateMachine
             WaitEnter,
             Entering,
             WaitLeave,
+            AfterTransitionFinished,
             Leaving,
             Leaved
         }
@@ -43,7 +44,16 @@ namespace Frameworks.StateMachine
         protected abstract void OnEnter();
         protected abstract void OnExit();
 
-        internal protected virtual void OnAfterTransitionFinished() { }
+        protected virtual void OnAfterTransitionFinished() { }
+
+        internal void OnAfterTransitionFinishedInternal()
+        {
+            ChangeInternalState(targetState: InternalState.WaitLeave, newState: InternalState.AfterTransitionFinished);
+
+            OnAfterTransitionFinished();
+
+            ChangeInternalState(targetState: InternalState.AfterTransitionFinished, newState: InternalState.WaitLeave);
+        }
 
         protected void Leave(BaseTransition<TState> transition)
         {

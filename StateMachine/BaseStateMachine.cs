@@ -40,7 +40,7 @@ namespace Frameworks.StateMachine
 
             ChangeInternalState(targetState: InternalState.InTransition, newState: InternalState.WaitStartTransition);
 
-            _currentState.OnAfterTransitionFinished();
+            _currentState.OnAfterTransitionFinishedInternal();
             transitionExecuteResult.onTransitionFinished?.Invoke();
         }
 
