@@ -48,6 +48,7 @@ namespace Frameworks.StateMachine
         {
             ChangeInternalState(targetState: InternalState.WaitStartTransition, newState: InternalState.Disposed);
 
+            _currentState.onLeaveRequested -= OnStateLeaveRequested;
             _currentState.OnExitInternal();
             _currentState = null;
         }
