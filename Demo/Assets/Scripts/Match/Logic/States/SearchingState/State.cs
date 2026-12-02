@@ -1,6 +1,6 @@
 ﻿namespace Match.Logic
 {
-    partial class SearchingState : BaseState
+    partial class SearchingState : BaseState, IOfflineHandlerState
     {
         readonly StatesContext _statesContext;
         readonly IMatchMaker.ISearchHandler _searchHandler;
@@ -34,6 +34,11 @@
         public void CancelSearch()
         {
             _searchHandler.CancelSearch();
+        }
+
+        public void HandleOffline()
+        {
+            // TODO: Check the request result from the player's previous session.
         }
     }
 }
