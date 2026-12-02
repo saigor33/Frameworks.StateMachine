@@ -8,8 +8,9 @@ namespace Frameworks.StateMachine
         {
             WaitEnter,
             Entering,
+            WaitInvokeAfterTransitionFinished,
+            AfterTransitionFinishedInvoking,
             WaitLeave,
-            AfterTransitionFinished,
             Leaving,
             Leaved
         }
@@ -23,13 +24,18 @@ namespace Frameworks.StateMachine
             _currentInternalState = InternalState.WaitEnter;
         }
 
-        internal void OnEnterInternal()
+        internal void OnEnterInternal(bool isInitialization)
         {
             ChangeInternalState(targetState: InternalState.WaitEnter, newState: InternalState.Entering);
 
             OnEnter();
 
-            ChangeInternalState(targetState: InternalState.Entering, newState: InternalState.WaitLeave);
+            ChangeInternalState(
+                targetState: InternalState.Entering,
+                newState: isInitialization
+                    ? InternalState.WaitLeave
+                    : InternalState.WaitInvokeAfterTransitionFinished
+            );
         }
 
         internal void OnExitInternal()
@@ -48,11 +54,17 @@ namespace Frameworks.StateMachine
 
         internal void OnAfterTransitionFinishedInternal()
         {
-            ChangeInternalState(targetState: InternalState.WaitLeave, newState: InternalState.AfterTransitionFinished);
+            ChangeInternalState(
+                targetState: InternalState.WaitInvokeAfterTransitionFinished,
+                newState: InternalState.AfterTransitionFinishedInvoking
+            );
 
             OnAfterTransitionFinished();
 
-            ChangeInternalState(targetState: InternalState.AfterTransitionFinished, newState: InternalState.WaitLeave);
+            ChangeInternalState(
+                targetState: InternalState.AfterTransitionFinishedInvoking,
+                newState: InternalState.WaitLeave
+            );
         }
 
         protected void Leave(BaseTransition<TState> transition)
