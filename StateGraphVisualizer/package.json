@@ -2,7 +2,7 @@
   "name": "com.saigor33.frameworks.statemachine.stategraphvisualizer",
   "version": "1.0.0",
   "displayName": "Frameworks.StateMachine.StateGraphVisualizer",
-  "unity": "2019.1",
+  "unity": "2020.3",
   "dependencies": {
     "com.saigor33.frameworks.statemachine": "1.0.0",
     "org.nuget.microsoft.codeanalysis.csharp": "4.3.1"
