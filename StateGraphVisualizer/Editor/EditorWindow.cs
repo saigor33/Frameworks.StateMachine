@@ -97,7 +97,7 @@ namespace Frameworks.StateMachine.StateGraphVisualizer
 
         void OnGUI()
         {
-            if (_inheritBaseTransitionEnumOption.types.Length < 1)
+            if (_inheritBaseStateEnumOption.types.Length < 1)
             {
                 GUILayout.Label("BaseState implementation not exists. Create class with inherit BaseState type.");
                 return;
