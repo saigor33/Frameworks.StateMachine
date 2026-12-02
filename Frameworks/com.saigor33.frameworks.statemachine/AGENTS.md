@@ -1,6 +1,7 @@
 # AGENTS.md — Frameworks.StateMachine
 
 Пакет с реализацией конечного автомата (FSM) без зависимостей от Unity.
+Расположен в `Frameworks/com.saigor33.frameworks.statemachine`.
 
 ## Файлы пакета
 
@@ -21,12 +22,31 @@
    `OnAfterTransitionFinished` → `onTransitionFinished`.
 5. Переход возвращает **новый** экземпляр состояния в `ExecuteResult.nextState`.
 
+## Назначение callbacks
+
+`OnAfterTransitionFinished` нужен состоянию, чтобы запустить свою операцию после входа
+и до уведомления внешнего мира. Например, `SearchingState` запускает поиск матча.
+
+`onTransitionFinished` уведомляет внешний мир о завершении перехода. После него новое
+состояние полностью готово, и слушатели могут с ним взаимодействовать — например,
+отменить поиск.
+
+`OnAfterTransitionFinished` обязан выполняться **до** `onTransitionFinished`. Иначе
+слушатель может отменить операцию до её запуска: отмена потеряется, а операция всё равно
+стартует. Это же правило действует для любой операции, запускаемой в
+`OnAfterTransitionFinished`.
+
+Оба callback синхронные, исключения из них не перехватываются.
+
 ## Обязательные правила
 
 - `Leave` разрешён только из активного состояния (например, из обработчика события или
   публичного метода состояния). В любом другом состоянии будет выброшено исключение.
-- **Запрещено** вызывать `Leave` из `OnEnter`, `OnExit`, конструктора состояния и после
-  `Dispose` машины — это программная ошибка, а не штатная ситуация.
+- **Запрещено** вызывать `Leave` из `OnEnter`, `OnExit`, `OnAfterTransitionFinished`,
+  конструктора состояния и после `Dispose` машины.
+- Если после перехода нужен сразу ещё один, решение принимается в `Execute`:
+  верните нужный `nextState`. Не пытайтесь вызвать `Leave` из
+  `OnAfterTransitionFinished`.
 - **Запрещено** повторно использовать экземпляр состояния после выхода из него:
   создавайте новое состояние для каждого перехода.
 - В `Execute` обязательно возвращайте непустой `nextState`.
@@ -51,6 +71,21 @@ class IdleState : BaseState
 class StartTransition : BaseTransition
 {
     protected override ExecuteResult Execute() =>
-        new ExecuteResult { nextState = new WorkState() };
+        new ExecuteResult
+        {
+            nextState = new WorkState(),
+            onTransitionFinished = () => ui.ShowWorkScreen()
+        };
+}
+
+class WorkState : BaseState
+{
+    protected override void OnEnter() { /* подписки */ }
+    protected override void OnExit() { /* отписки */ }
+
+    protected override void OnAfterTransitionFinished()
+    {
+        // Запуск операции до уведомления внешнего мира.
+    }
 }
 ```

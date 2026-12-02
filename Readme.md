@@ -1,13 +1,23 @@
 # Table of contents
+* [Frameworks](#Frameworks)
 * [StateMachine](#StateMachine)
 * [StateGraphVisualizer](#StateGraphVisualizer)
-* [ExampleUnityProject](#ExampleUnityProject)
+* [Demo](#Demo)
 <br><br>
+
+<a name="Frameworks"></a>
+# Frameworks
+Unity packages live in the `Frameworks` folder. Folder names match the package names from `package.json`:
+
+- `Frameworks/com.saigor33.frameworks.statemachine` — finite state machine implementation.
+- `Frameworks/com.saigor33.frameworks.statemachine.stategraphvisualizer` — editor tool that builds a graph of states and transitions.
+
+Assemblies:
+- `saigor33.Frameworks.StateMachine`
+- `saigor33.Frameworks.StateMachine.StateGraphVisualizer`
 
 <a name="StateMachine"></a>
 # StateMachine
-StateMachine folder - unity package with a finite state machine implementation.
-
 State - describes the state of the module, what the module is doing at this moment, and what actions can be performed in this state.<br>
 Transition - performs the logic of the transition between states.
 
@@ -64,13 +74,91 @@ Get started with StateMachine:
     }
 ```
 
-For example see /ExampleUnityProject/Assets/Scripts/Match/.
+## Transition lifecycle and callbacks
+
+A transition is synchronous. The state machine performs these steps in order:
+
+1. `OnExit` of the current state.
+2. `Execute` of the transition. It returns `nextState` and an optional completion callback.
+3. `OnEnter` of the next state.
+4. `OnAfterTransitionFinished` of the next state.
+5. `onTransitionFinished` callback of the executed transition.
+
+### `OnAfterTransitionFinished`
+
+It is needed to start state-specific work that must already be running when the outside world is notified about the new state. For example, `SearchingState` starts a match search here.
+
+```cs
+partial class SearchingState : BaseState
+{
+    readonly IMatchMaker.ISearchHandler _searchHandler;
+
+    protected override void OnEnter()
+    {
+        _searchHandler.onSearchFinished += OnSearchFinished;
+    }
+
+    protected override void OnExit()
+    {
+        _searchHandler.onSearchFinished -= OnSearchFinished;
+    }
+
+    protected override void OnAfterTransitionFinished()
+    {
+        _searchHandler.StartSearch();
+    }
+
+    public void CancelSearch()
+    {
+        _searchHandler.CancelSearch();
+    }
+}
+```
+
+`Leave` is forbidden inside `OnAfterTransitionFinished`. If the transition must be followed by another one synchronously, decide it in `Execute` and return the proper `nextState`.
+
+### `onTransitionFinished`
+
+It notifies external code that the transition is complete. After this callback the new state is fully initialized, so listeners can safely interact with it — for example, call `CancelSearch()`.
+
+```cs
+protected override ExecuteResult Execute()
+{
+    return new ExecuteResult
+    {
+        nextState = new SearchingState(_statesContext, searchHandler),
+        onTransitionFinished = () => matchUi.ShowSearchScreen()
+    };
+}
+```
+
+For a transition with context the callback receives the same context:
+
+```cs
+class FinishMatchTransition : BaseTransition<FinishMatchTransition.Context>
+{
+    protected override ExecuteResult Execute(Context context)
+    {
+        return new ExecuteResult
+        {
+            nextState = new WaitStartSearchState(_statesContext),
+            onTransitionFinished = finishedContext => matchUi.ShowResult(finishedContext.isPlayerWon)
+        };
+    }
+}
+```
+
+### Why the order matters
+
+`OnAfterTransitionFinished` runs before `onTransitionFinished` on purpose. If the world were notified first, a listener could cancel the search before `StartSearch()` was called. The cancellation would be lost and the search would start afterwards anyway. The same rule applies to any operation launched in `OnAfterTransitionFinished`: a listener of `onTransitionFinished` may rely on it already being in progress.
+
+Both callbacks are synchronous and exceptions from them are not caught: a failure is a bug in the state or transition code.
 
 <a name="StateGraphVisualizer"></a>
 # StateGraphVisualizer 
 
-StateGraphVisualizer folder - unity package with stateGraph detection logic.<br>
-Microsoft.CodeAnalysis libraries (or Roslyn) uses for detection.
+StateGraphVisualizer package contains state graph detection logic.<br>
+Microsoft.CodeAnalysis libraries (or Roslyn) are used for detection.
 
 <div align="center">
 
@@ -91,15 +179,13 @@ Use online editors for drawing `Graphviz` code. For examples:
     <img src="https://habrastorage.org/r/w780/webt/i1/cq/wz/i1cqwz4mmzhytfiucsznegaoeak.png" width="45%" />
 </div>
 
-<a name="ExampleUnityProject"></a>
-# ExampleUnityProject
-ExampleUnityProject folder - unity project with examples.
+<a name="Demo"></a>
+# Demo
+Demo folder - Unity project with examples.
 In the project:
-- Connected OpenUPM witch Roslyn libraries (Microsoft.CodeAnalysis.CSharp library name in the Unity Package Manager).
-- Connected the StateMachine
-- Connected the StateGraphVisualizer
-- `Match` feature with state machine сreated (see /ExampleUnityProject/Assets/Scripts/Match/)
+- Connected OpenUPM with Roslyn libraries (Microsoft.CodeAnalysis.CSharp library name in the Unity Package Manager).
+- Connected the StateMachine package from `Frameworks/com.saigor33.frameworks.statemachine`.
+- Connected the StateGraphVisualizer package from `Frameworks/com.saigor33.frameworks.statemachine.stategraphvisualizer`.
+- `Match` feature with state machine created (see `/Demo/Assets/Scripts/Match/`).
 
 Used Unity 6000.3.3f1 version.
-
-
