@@ -81,7 +81,7 @@ A transition is synchronous. The state machine performs these steps in order:
 1. `OnExit` of the current state.
 2. `Execute` of the transition. It returns `nextState` and an optional completion callback.
 3. `OnEnter` of the next state.
-4. `OnAfterTransitionFinished` of the next state.
+4. `OnAfterTransitionFinished` of the next state (phases `WaitInvokeAfterTransitionFinished` → `AfterTransitionFinishedInvoking`).
 5. `onTransitionFinished` callback of the executed transition.
 
 ### `OnAfterTransitionFinished`
@@ -115,7 +115,7 @@ partial class SearchingState : BaseState
 }
 ```
 
-`Leave` is forbidden inside `OnAfterTransitionFinished`. If the transition must be followed by another one synchronously, decide it in `Execute` and return the proper `nextState`.
+`Leave` is forbidden inside `OnAfterTransitionFinished`. If the transition must be followed by another one synchronously, decide it in `Execute` and return the proper `nextState`. `Leave` is allowed only in the active phase (`WaitLeave`); it is also forbidden in `OnEnter` and `OnExit`.
 
 ### `onTransitionFinished`
 
@@ -153,6 +153,23 @@ class FinishMatchTransition : BaseTransition<FinishMatchTransition.Context>
 `OnAfterTransitionFinished` runs before `onTransitionFinished` on purpose. If the world were notified first, a listener could cancel the search before `StartSearch()` was called. The cancellation would be lost and the search would start afterwards anyway. The same rule applies to any operation launched in `OnAfterTransitionFinished`: a listener of `onTransitionFinished` may rely on it already being in progress.
 
 Both callbacks are synchronous and exceptions from them are not caught: a failure is a bug in the state or transition code.
+
+### Initialization and restoring state between sessions
+
+The initial state is entered without a transition, so `OnAfterTransitionFinished` is **not** called for it. This is intentional: the state machine must be restored between player sessions to the state it had when the session ended, but the work of that state may no longer be valid. For example, a restored `SearchingState` should not blindly call `StartSearch()` again: the request from the previous session may already have a result.
+
+Such operations must be started manually through a project-specific offline handler. In the Demo project `IOfflineHandlerState` is declared in the `Match` feature, not in the package: different projects may need different arguments for `HandleOffline`.
+
+```cs
+var stateMachine = new Logic.StateMachine(initialState);
+
+if (stateMachine.currentState is Logic.IOfflineHandlerState offlineHandlerState)
+{
+    offlineHandlerState.HandleOffline();
+}
+```
+
+`SearchingState` implements this interface. In the Demo it contains a TODO to check the request result from the player's previous session. The interface is project-level, so define it in the feature that creates the state machine and adjust its signature to the project's needs.
 
 <a name="StateGraphVisualizer"></a>
 # StateGraphVisualizer 
