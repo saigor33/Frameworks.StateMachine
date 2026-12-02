@@ -18,8 +18,6 @@ namespace Frameworks.StateMachine
 
         protected BaseStateMachine(TState initialState)
         {
-            // The initial state is entered without a transition, so OnAfterTransitionFinished is not invoked.
-            // Such operations must be started manually in the project (for example, through a state handler).
             initialState.OnEnterInternal(isInitialization: true);
             initialState.onLeaveRequested += OnStateLeaveRequested;
 

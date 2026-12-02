@@ -32,6 +32,8 @@ namespace Frameworks.StateMachine
 
             ChangeInternalState(
                 targetState: InternalState.Entering,
+                // The initial state has no transition, so OnAfterTransitionFinished must not be invoked.
+                // Operations for a restored state must be started manually by the project.
                 newState: isInitialization
                     ? InternalState.WaitLeave
                     : InternalState.WaitInvokeAfterTransitionFinished
