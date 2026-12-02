@@ -1,13 +1,13 @@
 {
   "dependencies": {
     "com.saigor33.frameworks.statemachine": {
-      "version": "file:../../StateMachine",
+      "version": "file:../../Frameworks/com.saigor33.frameworks.statemachine",
       "depth": 0,
       "source": "local",
       "dependencies": {}
     },
     "com.saigor33.frameworks.statemachine.stategraphvisualizer": {
-      "version": "file:../../StateGraphVisualizer",
+      "version": "file:../../Frameworks/com.saigor33.frameworks.statemachine.stategraphvisualizer",
       "depth": 0,
       "source": "local",
       "dependencies": {

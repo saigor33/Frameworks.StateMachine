@@ -1,7 +1,7 @@
 {
   "dependencies": {
-    "com.saigor33.frameworks.statemachine": "file:../../StateMachine",
-    "com.saigor33.frameworks.statemachine.stategraphvisualizer": "file:../../StateGraphVisualizer",
+    "com.saigor33.frameworks.statemachine": "file:../../Frameworks/com.saigor33.frameworks.statemachine",
+    "com.saigor33.frameworks.statemachine.stategraphvisualizer": "file:../../Frameworks/com.saigor33.frameworks.statemachine.stategraphvisualizer",
     "com.unity.2d.animation": "13.0.2",
     "com.unity.2d.sprite": "1.0.0",
     "com.unity.2d.spriteshape": "13.0.0",
