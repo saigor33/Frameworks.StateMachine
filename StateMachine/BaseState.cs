@@ -47,6 +47,19 @@ namespace Frameworks.StateMachine
 
         protected void Leave(BaseTransition<TState> transition)
         {
+            if (_currentInternalState != InternalState.WaitLeave)
+            {
+                throw new Exception(
+                    $"StateMachine.State \"{GetType().FullName}\": Leave is not allowed in internal state \"{_currentInternalState}\"")
+                {
+                    Data =
+                    {
+                        { "CurrentState", _currentInternalState },
+                        { "Transition", transition?.GetType().FullName }
+                    }
+                };
+            }
+
             onLeaveRequested.Invoke(transition);
         }
 
