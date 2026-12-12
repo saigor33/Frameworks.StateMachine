@@ -1,7 +1,7 @@
 {
-  "name": "com.saigor33.frameworks.statemachine",
+  "name": "com.saigor33.statemachine",
   "version": "1.0.0",
-  "displayName": "Frameworks.StateMachine",
+  "displayName": "StateMachine",
   "unity": "2020.3",
   "dependencies": {},
   "author": {

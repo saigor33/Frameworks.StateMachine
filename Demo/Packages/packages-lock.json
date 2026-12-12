@@ -1,17 +1,17 @@
 {
   "dependencies": {
-    "com.saigor33.frameworks.statemachine": {
-      "version": "file:../../Frameworks/com.saigor33.frameworks.statemachine",
+    "com.saigor33.statemachine": {
+      "version": "file:../../Frameworks/com.saigor33.statemachine",
       "depth": 0,
       "source": "local",
       "dependencies": {}
     },
-    "com.saigor33.frameworks.statemachine.stategraphvisualizer": {
-      "version": "file:../../Frameworks/com.saigor33.frameworks.statemachine.stategraphvisualizer",
+    "com.saigor33.statemachine.stategraphvisualizer": {
+      "version": "file:../../Frameworks/com.saigor33.statemachine.stategraphvisualizer",
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.saigor33.frameworks.statemachine": "1.0.0",
+        "com.saigor33.statemachine": "1.0.0",
         "org.nuget.microsoft.codeanalysis.csharp": "4.3.1"
       }
     },
