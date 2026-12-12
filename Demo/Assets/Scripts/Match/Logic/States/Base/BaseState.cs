@@ -1,4 +1,4 @@
 ﻿namespace Match.Logic
 {
-    abstract class BaseState : Frameworks.StateMachine.BaseState<BaseState> { }
+    abstract class BaseState : saigor33.StateMachine.BaseState<BaseState> { }
 }

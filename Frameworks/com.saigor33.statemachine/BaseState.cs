@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Frameworks.StateMachine
+namespace saigor33.StateMachine
 {
     public abstract class BaseState<TState> where TState : BaseState<TState>
     {

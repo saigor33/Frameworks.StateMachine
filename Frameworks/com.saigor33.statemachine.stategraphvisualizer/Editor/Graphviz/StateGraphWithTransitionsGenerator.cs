@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace Frameworks.StateMachine.StateGraphVisualizer.Graphviz
+namespace saigor33.StateMachine.StateGraphVisualizer.Graphviz
 {
     static class StateGraphWithTransitionsGenerator
     {

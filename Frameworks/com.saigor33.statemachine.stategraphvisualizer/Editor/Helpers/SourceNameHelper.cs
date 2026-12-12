@@ -1,4 +1,4 @@
-namespace Frameworks.StateMachine.StateGraphVisualizer
+namespace saigor33.StateMachine.StateGraphVisualizer
 {
     static class SourceNameHelper
     {

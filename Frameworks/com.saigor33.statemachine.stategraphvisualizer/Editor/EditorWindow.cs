@@ -4,7 +4,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
-namespace Frameworks.StateMachine.StateGraphVisualizer
+namespace saigor33.StateMachine.StateGraphVisualizer
 {
     public class EditorWindow : UnityEditor.EditorWindow
     {

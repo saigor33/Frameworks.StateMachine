@@ -6,7 +6,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
-namespace Frameworks.StateMachine.StateGraphVisualizer
+namespace saigor33.StateMachine.StateGraphVisualizer
 {
     public static class CodeAnalyzer
     {

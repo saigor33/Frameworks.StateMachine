@@ -1,6 +1,6 @@
 ﻿namespace Match.Logic
 {
-    class StateMachine : Frameworks.StateMachine.BaseStateMachine<BaseState>
+    class StateMachine : saigor33.StateMachine.BaseStateMachine<BaseState>
     {
         public StateMachine(BaseState initialState) : base(initialState) { }
     }

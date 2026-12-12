@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Linq;
 
-namespace Frameworks.StateMachine.StateGraphVisualizer
+namespace saigor33.StateMachine.StateGraphVisualizer
 {
     public static class TypesHelpers
     {

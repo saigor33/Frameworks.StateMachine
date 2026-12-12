@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Frameworks.StateMachine.StateGraphVisualizer
+namespace saigor33.StateMachine.StateGraphVisualizer
 {
     public static class StringsHelpers
     {

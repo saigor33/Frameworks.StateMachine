@@ -1,4 +1,4 @@
-﻿namespace Frameworks.StateMachine
+﻿namespace saigor33.StateMachine
 {
     class TransitionWithContextWrapper<TState, TContext> : BaseTransition<TState> where TState : BaseState<TState>
     {
