@@ -1,7 +1,7 @@
-# AGENTS.md — Frameworks.StateMachine
+# AGENTS.md — StateMachine
 
 Пакет с реализацией конечного автомата (FSM) без зависимостей от Unity.
-Расположен в `Frameworks/com.saigor33.frameworks.statemachine`.
+Расположен в `Frameworks/com.saigor33.statemachine`.
 
 ## Файлы пакета
 

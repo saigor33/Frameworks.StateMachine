@@ -9,12 +9,12 @@
 # Frameworks
 Unity packages live in the `Frameworks` folder. Folder names match the package names from `package.json`:
 
-- `Frameworks/com.saigor33.frameworks.statemachine` — finite state machine implementation.
-- `Frameworks/com.saigor33.frameworks.statemachine.stategraphvisualizer` — editor tool that builds a graph of states and transitions.
+- `Frameworks/com.saigor33.statemachine` — finite state machine implementation.
+- `Frameworks/com.saigor33.statemachine.stategraphvisualizer` — editor tool that builds a graph of states and transitions.
 
 Assemblies:
-- `saigor33.Frameworks.StateMachine`
-- `saigor33.Frameworks.StateMachine.StateGraphVisualizer`
+- `saigor33.StateMachine`
+- `saigor33.StateMachine.StateGraphVisualizer`
 
 <a name="StateMachine"></a>
 # StateMachine
@@ -53,13 +53,13 @@ class State : BaseState
 
 Get started with StateMachine:
 ```cs
-    abstract class BaseState : Frameworks.StateMachine.BaseState<BaseState> { }
+    abstract class BaseState : saigor33.StateMachine.BaseState<BaseState> { }
     
-    abstract class BaseTransition<TContext> : Frameworks.StateMachine.BaseTransition<BaseState, TContext> { }
-    abstract class BaseTransition : Frameworks.StateMachine.BaseTransition<BaseState> { }
+    abstract class BaseTransition<TContext> : saigor33.StateMachine.BaseTransition<BaseState, TContext> { }
+    abstract class BaseTransition : saigor33.StateMachine.BaseTransition<BaseState> { }
 
     
-    class StateMachine : Frameworks.StateMachine.BaseStateMachine<BaseState>
+    class StateMachine : saigor33.StateMachine.BaseStateMachine<BaseState>
     {
         public StateMachine(BaseState initialState) : base(initialState) { }
     }
@@ -201,8 +201,8 @@ Use online editors for drawing `Graphviz` code. For examples:
 Demo folder - Unity project with examples.
 In the project:
 - Connected OpenUPM with Roslyn libraries (Microsoft.CodeAnalysis.CSharp library name in the Unity Package Manager).
-- Connected the StateMachine package from `Frameworks/com.saigor33.frameworks.statemachine`.
-- Connected the StateGraphVisualizer package from `Frameworks/com.saigor33.frameworks.statemachine.stategraphvisualizer`.
+- Connected the StateMachine package from `Frameworks/com.saigor33.statemachine`.
+- Connected the StateGraphVisualizer package from `Frameworks/com.saigor33.statemachine.stategraphvisualizer`.
 - `Match` feature with state machine created (see `/Demo/Assets/Scripts/Match/`).
 
 Used Unity 6000.3.3f1 version.
