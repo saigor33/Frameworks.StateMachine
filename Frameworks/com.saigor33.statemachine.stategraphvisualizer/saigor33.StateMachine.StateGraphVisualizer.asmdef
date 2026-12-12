@@ -1,8 +1,8 @@
 {
-    "name": "saigor33.Frameworks.StateMachine.StateGraphVisualizer",
+    "name": "saigor33.StateMachine.StateGraphVisualizer",
     "rootNamespace": "",
     "references": [
-        "saigor33.Frameworks.StateMachine"
+        "saigor33.StateMachine"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
