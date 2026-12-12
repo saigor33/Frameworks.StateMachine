@@ -11,7 +11,7 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.saigor33.statemachine": "1.0.0",
+        "com.saigor33.statemachine": "2.0.0",
         "org.nuget.microsoft.codeanalysis.csharp": "4.3.1"
       }
     },

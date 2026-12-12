@@ -1,11 +1,20 @@
 {
   "name": "com.saigor33.statemachine",
-  "version": "1.0.0",
   "displayName": "StateMachine",
+  "version": "2.0.0",
   "unity": "2020.3",
-  "dependencies": {},
+  "description": "Finite state machine with synchronous transitions, state lifecycle callbacks and context-aware transitions.",
+  "license": "MIT",
+  "keywords": [
+    "state machine",
+    "fsm",
+    "state",
+    "transition",
+    "framework"
+  ],
   "author": {
     "name": "saigor33",
-    "url": "https://github.com/saigor33"
-  }
+    "url": "https://github.com/saigor33/Frameworks.StateMachine"
+  },
+  "dependencies": {}
 }
